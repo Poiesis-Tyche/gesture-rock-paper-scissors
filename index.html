@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f4f1" />
+  <title>剪刀石头布 · 手势识别</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <div class="app" data-mode="show">
+    <header class="topbar">
+      <div class="heading"><h1>剪刀石头布</h1><span id="mode-title">识别展示</span></div>
+      <button id="mode-show" class="back" type="button" hidden>← 返回识别</button>
+    </header>
+    <main class="workspace">
+      <section class="stage" aria-label="摄像头画面">
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="snapshot" hidden></canvas>
+        <canvas id="overlay"></canvas>
+        <span id="player-tag" class="player-tag" hidden>玩家</span>
+        <span id="snapshot-tag" class="snapshot-tag" hidden>本局出拳 · 已锁定</span>
+        <p id="stage-empty" class="stage-empty">摄像头未开启</p>
+        <p id="stage-banner" class="stage-banner" hidden></p>
+        <div class="camera-controls">
+          <button id="camera" class="toggle" type="button" aria-pressed="false">摄像头<span class="switch"></span></button>
+          <button id="landmarks" class="toggle" type="button" aria-pressed="true">显示骨架<span class="switch"></span></button>
+        </div>
+      </section>
+      <section class="recognition" aria-label="当前手势">
+        <p id="gesture" class="gesture" data-label="none">未检测到手</p>
+        <div class="card finger-card">
+          <ul id="fingers" class="fingers"></ul>
+          <p id="hand-hint" class="hint">请将一只手放在画面内。</p>
+        </div>
+      </section>
+      <section id="process" class="card process">
+        <h2>识别过程</h2>
+        <div class="process-flow">
+          <div class="step"><h3>手部区域</h3><div class="preview"><canvas id="crop-preview" width="300" height="180"></canvas><span class="preview-empty">等待手部</span></div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="step"><h3>关键点提取</h3><div class="preview skeleton"><canvas id="skeleton-preview" width="300" height="180"></canvas><span class="preview-empty">等待关键点</span></div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="step"><h3>手指状态</h3><ul id="process-fingers" class="process-fingers"></ul></div>
+        </div>
+      </section>
+      <button id="mode-play" class="primary enter" type="button">进入对战 <span>→</span></button>
+      <section id="battle" class="battle" hidden>
+        <div class="battle-controls"><button id="start" class="primary" type="button">开始</button><button id="continue" class="primary" type="button">继续</button></div>
+        <div class="card scores" aria-label="比分"><div><span>玩家</span><strong id="score-win">0</strong></div><span class="colon">:</span><div><span>电脑</span><strong id="score-lose">0</strong></div></div>
+        <div class="round-status"><p id="phase-label">准备</p><p id="outcome" hidden></p></div>
+        <div class="battle-meta"><span>平局 <b id="score-tie">0</b></span><button id="reset" type="button">重置比分</button></div>
+      </section>
+      <section id="computer" class="computer" hidden aria-label="电脑手势">
+        <span class="computer-tag">电脑</span>
+        <div id="cpu-symbol" class="cpu-symbol" aria-hidden="true">?</div>
+        <p id="cpu-move" class="cpu-move">等待开始</p>
+      </section>
+      <div id="versus" class="versus" hidden>VS</div>
+    </main>
+    <footer class="footer"><span id="model-status">正在准备识别引擎…</span><span class="privacy">本地实时处理 · 不上传画面</span><details><summary>调试信息</summary><pre id="debug-text"></pre></details></footer>
+    <p id="error" class="error" role="alert" hidden></p>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
